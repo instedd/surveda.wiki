@@ -11,10 +11,10 @@ You can filter by
   - Eg: `disposition:ineligible`
   - Eg: `disposition:completed`
   - Eg: `disposition:breakoff`
-- **status**
-  - Eg: `status:pending`
-  - Eg: `status:active`
-  - Eg: `status:completed`
+- **mode**
+  - Eg: `mode:sms`
+  - Eg: `mode:ivr`
+  - Eg: `mode:"mobile web"`<sup>[1](#f1)</sup>
   - Eg: `status:failed`
   - Eg: `status:rejected`
   - Eg: `status:cancelled`
