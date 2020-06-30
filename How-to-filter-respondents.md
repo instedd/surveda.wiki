@@ -18,6 +18,13 @@ You can filter by
 - **since**
   - Eg: `since:2020-03-01` to show respondents updated since the given date in YYYY-MM-DD format.
   - Eg: `since:"2020-03-01 15:00"` to show respondents updated since the given date in YYYY-MM-DD HH:MM format. <sup>[1](#f1)</sup>
+- **status**
+  - Eg: `status:pending`
+  - Eg: `status:active`
+  - Eg: `status:completed`
+  - Eg: `status:failed`
+  - Eg: `status:rejected`
+  - Eg: `status:cancelled`
 
 ---
 
