@@ -1,0 +1,1 @@
+![Diagram](https://raw.githubusercontent.com/instedd/surveda/master/docs/NCD%20-%20Current%20Disposition%20Diagram.svg)
