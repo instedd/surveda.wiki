@@ -1,1 +1,2 @@
 ![Diagram](https://raw.githubusercontent.com/instedd/surveda/master/docs/NCD%20-%20Current%20Disposition%20Diagram.svg)
+The editable diagram can be found [here](https://drive.google.com/file/d/1FQeGizGBhyp0FEtcSmVicDC8z4zEWyDo/view?usp=sharing)
