@@ -29,6 +29,11 @@ For a realistic setting, the channel capacity in Surveda should be around twice 
 - For LGWSim follow [these rules](https://github.com/instedd/ncd_local_gateway_simulator#behaviour)
 - For Twilio simulator [these rules](https://github.com/instedd/ncd_twilio_simulator#behaviour)
 
+See the `Basic quex` for example:
+<https://surveda-stg.instedd.org/projects/343/questionnaires/3066/edit>
+
+A better questionnaire should have more questions, that will lead to more break offs (no replies), leading to more retries and fallbacks to another mode.
+
 ## Configure survey
 
 - Select a simulation questionnaire
