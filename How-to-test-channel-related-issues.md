@@ -59,4 +59,4 @@ For a realistic setting, the channel capacity in Surveda should be around twice 
 
 2. the number of queued calls in Nuntium should be at most a bit more than Surveda's channel capacity (in my tests, around +5%); this is by design: we immediately send replies regardless of the channel capacity, which can push over the channel capacity (we still block new replies).
 
-3. multiple surveys with large number of respondents, running on different schedules (they don't start/stop at the same time) shouldn't be running correctly when other surveys are running or not (never blocked).
+3. multiple surveys with large number of respondents, running on different schedules (they don't start/stop at the same time) should be running correctly when other surveys are running or not (never blocked).
