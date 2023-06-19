@@ -1,3 +1,7 @@
+The following flowchart describes what's happening after someone clicks the "Start Survey" button.
+
+*More details are available below the flowchart!*
+
 ```mermaid
 flowchart TD
     START([Start Survey])
@@ -5,15 +9,13 @@ flowchart TD
 
     subgraph Ask.Runtime.SurveyBroker
         POLL([poll/0]) -- every minute --> POLL
-        POLL_SURVEY[poll_survey/3]
-        CHANNEL_DOWN{All required\nchannels up?}
+        POLL --for each project--> RETRIES
+        CHANNELS_UP{All required\nchannels up?}
         RETRIES[Retries N failed respondents]
         LOAD_BATCH[Load N active respondents]
-        POLL --for each active survey--> CHANNEL_DOWN
-        CHANNEL_DOWN --no--> POLL
-        CHANNEL_DOWN --yes--> POLL_SURVEY
-        POLL_SURVEY --> RETRIES
-        POLL_SURVEY --> LOAD_BATCH
+        POLL --for each active survey--> CHANNELS_UP
+        CHANNELS_UP --no--> POLL
+        CHANNELS_UP --yes--> LOAD_BATCH
     end
 
     RETRIES --> Ask.Runtime.Session
@@ -59,3 +61,21 @@ flowchart TD
         CONTACT--mode=sms-->Ask.Runtime.NuntiumChannel.ask/5
     end
 ```
+
+### Survey Broker
+
+The survey-broker runs every minute.
+
+1. It searches for failed respondents that must be recontacted, regardless of the project or survey (a project may be archived, a survey may be stopped: the retry will happen). For each project it fetches as many as "batch limit per minute" respondents.
+2. It searches for active surveys (active state, currently in survey schedule window), and polls them in sequential order (no parallelism):
+  1. it activates up to "batch size" respondents in parallel at any time (10000 by default);
+  2. it starts up to "batch limit per minute" respondents (i.e. pushes them to the channel-broker);
+3. It eventually stops surveys that expired.
+
+### Channel Broker
+
+A channel-broker process is started on-demand for each channel that Surveda needs to interact with. Each channel-broker is responsible for communicating with the channel it manages, and owns the runtime-channel (see `Ask.Runtime.Channel`) so any communication with the runtime-channel service shall be served through its channel-broker process.
+
+You can visualize the channel-broker as a dam between the survey-broker and the external. It limits how many messages can be sent at any time to the actual external services (Verboice, Nuntium, ...) which can be configured through the "channel capacity" setting. services. It activates contacts until the channel capacity is reached, then starts to enqueue contacts until the channel is under capacity, at which point it starts pushing contacts again, indefinitely.
+
+The channel-broker also won't push expired contacts (that may be refused by the external service) and skips them, or contacts that are scheduled for later (e.g. tomorrow) and keeps them in queue until it's time to contact them. Let's note that as of 19 June 2023, this feature is only available for the IVR mode (Verboice). The survey-broker doesn't respect for SMS modes yet (see #2283).
