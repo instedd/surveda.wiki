@@ -12,11 +12,13 @@ That being said, if we know that multiple Surveda instances will run Surveys in 
 
 ### Crash Recovery
 
-The state of the channel-broker is saved in memory using the channel-broker-agent. If a channel-broker process crashes, its state will be recovered from the agent when it's restarted, and thus resume the channel monitoring as if nothing happened. If a crash happened during the process of a callback, the active calls GC will eventually detect that the contact is no longer active and clean it up, so what the channel-broker won't stay desynchronized for too long.
+~~The state of the channel-broker is saved in memory using the channel-broker-agent. If a channel-broker process crashes, its state will be recovered from the agent when it's restarted, and thus resume the channel monitoring as if nothing happened. If a crash happened during the process of a callback, the active calls GC will eventually detect that the contact is no longer active and clean it up, so what the channel-broker won't stay desynchronized for too long.
 
 If the Surveda instance crashes then the state will be lost, and a new channel-broker process will be restarted with an empty state, thus pushing up to channel capacity contacts to the external services, regardless of how many are actually in queue, but will then stop until all previously sent contacts are completed before sending, until the new contacts start to be processed.
 
-Now, if a Surveda instance crashes multiple times, then up to channel capacity contacts will be pushed each time, possibly filling the queue of the external service...
+Now, if a Surveda instance crashes multiple times, then up to channel capacity contacts will be pushed each time, possibly filling the queue of the external service...~~
+
+The queue is now saved in the database, and no longer kept in memory. If a channel-broker process crashes or Surveda itself crashes and is restarted, then the actors will be restarted and resume their operation against the queue.
 
 ### Design
 
