@@ -1,5 +1,6 @@
 The following diagram aims to illustrate the expected process for scheduling contact attempts in Surveda.
-This will be helpfull to troubleshoot or better understand the delay time between different contact attempts to a respondent in a survey.
+
+This might help to troubleshoot or better understand the delay time between different contact attempts to a respondent in a survey.
 
 ```mermaid
 
