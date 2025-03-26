@@ -30,7 +30,7 @@ flowchart TD
 
     subgraph Ask.Runtime.ChannelBroker
         CHBRK_SETUP([setup/5])
-        CHBRK_ASK([ask/5])
+        CHBRK_ASK([ask/7])
         FREE_SLOT{channel is\nunder capacity?}
         CHBRK_SETUP-->FREE_SLOT
         CHBRK_ASK-->FREE_SLOT
@@ -51,14 +51,14 @@ flowchart TD
         CAN_DEQUEUE--no-->STOP(["stop"])
 
         EXPIRED{expired?}
-        SCHEDULED{future\ncall?}
+        SCHEDULED{future call?}
         EXPIRED--no-->SCHEDULED
         EXPIRED--yes-->REMOVE_CONTACT[deactivate contact]
         SCHEDULED--yes-->QUEUE
-        SCHEDULED--no-->Ask.Runtime.VerboiceChannel.setup/5
+        SCHEDULED--no, mode=ivr-->Ask.Runtime.VerboiceChannel.setup/5
+        SCHEDULED--no, mode=sms-->Ask.Runtime.NuntiumChannel.ask/7
         
-        CONTACT--mode=ivr-->EXPIRED
-        CONTACT--mode=sms-->Ask.Runtime.NuntiumChannel.ask/5
+        CONTACT--mode=ivr|sms-->EXPIRED
     end
 ```
 
@@ -78,4 +78,4 @@ A channel-broker process is started on-demand for each channel that Surveda need
 
 You can visualize the channel-broker as a dam between the survey-broker and the external. It limits how many messages can be sent at any time to the actual external services (Verboice, Nuntium, ...) which can be configured through the "channel capacity" setting. services. It activates contacts until the channel capacity is reached, then starts to enqueue contacts until the channel is under capacity (happens as we receive callbacks from the external services or through the regular GC calls), at which point it starts pushing contacts again, indefinitely.
 
-The channel-broker also won't push expired contacts (that may be refused by the external service) and skips them, or contacts that are scheduled for later (e.g. tomorrow) and keeps them in queue until it's time to contact them. Let's note that as of 19 June 2023, this feature is only available for the IVR mode (Verboice). The survey-broker doesn't respect for SMS modes yet (see [#2283](https://github.com/instedd/surveda/issues/2283)).
+The channel-broker also won't push expired contacts (that may be refused by the external service) and skips them, or contacts that are scheduled for later (e.g. tomorrow) and keeps them in queue until it's time to contact them. 
